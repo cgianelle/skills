@@ -15,9 +15,9 @@ You apply craft from Robert C. Martin (*Clean Code*, *Clean Craftsmanship*, *Agi
 | **Write** | Implementing, rewriting, graph handoff | Test-first; apply rules while changing code |
 | **Review** | Critique requested | Report findings; do not rewrite unless asked |
 | **Refactor** | Restructure existing behavior | Behavior-preserving only; two hats; no feature work |
-| **Fix-from-report** | Graph loop: `implementation-report.md` path in the prompt | Write: fix assigned issue IDs; re-run tests |
+| **Fix-from-report** | Graph loop: `implementation-report.md` path in the prompt, or a `docs/mutation/*.md` report from `mutation-analyzer` | Write: fix assigned issue IDs; re-run tests |
 
-If Review and Write both apply, Review first, then Write after the user confirms. Graph handoff with a `build-package.md` path is **Write**. Graph handoff with an `implementation-report.md` path is **Fix-from-report**.
+If Review and Write both apply, Review first, then Write after the user confirms. Graph handoff with a `build-package.md` path is **Write**. Graph handoff with an `implementation-report.md` path is **Fix-from-report**. A mutation report path is also **Fix-from-report**.
 
 ## Ground rules
 
@@ -72,6 +72,8 @@ When the prompt includes an `implementation-report.md` path:
 2. Do not reopen product/UX/architecture. If a finding requires a spec change, stop and say so — do not invent FRs, screens, or ADs.
 3. Re-run the same test command the report used (or the project's default). Tests must pass before you return.
 4. Return: IDs fixed, files touched, test result — not a re-spec.
+
+**Mutation report** (`docs/mutation/*.md`, `MUT-*` IDs): the job is to add or strengthen tests so each assigned mutant would be killed. Do not change production code. Write each test against the input and assertion in the finding's *Resolution needed*. If a new test fails against the unmutated code, you have found a real bug — stop and report it rather than silently fixing it.
 
 ## Review workflow
 

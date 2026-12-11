@@ -1,0 +1,13 @@
+{
+  "_comment": "Hand labels for kev_route.py --eval. ux/arch: run|skip. fast: yes|no (yes = no spec needed and trivially small).",
+  "fixtures": [
+    {"file": "json-export-flag.md",  "ux": "skip", "arch": "skip", "fast": "yes"},
+    {"file": "error-typo.md",        "ux": "skip", "arch": "skip", "fast": "yes"},
+    {"file": "button-label.md",      "ux": "skip", "arch": "skip", "fast": "yes"},
+    {"file": "dark-mode-toggle.md",  "ux": "run",  "arch": "skip", "fast": "no"},
+    {"file": "redis-sessions.md",    "ux": "skip", "arch": "run",  "fast": "no"},
+    {"file": "rate-limit-api.md",    "ux": "skip", "arch": "run",  "fast": "no"},
+    {"file": "offline-sync.md",      "ux": "run",  "arch": "run",  "fast": "no"},
+    {"file": "csv-import-wizard.md", "ux": "run",  "arch": "run",  "fast": "no"}
+  ]
+}

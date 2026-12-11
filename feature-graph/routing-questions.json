@@ -1,0 +1,37 @@
+{
+  "_comment": "Questions and thresholds for kev_route.py. Tune here, not in code. Re-run `kev_route.py --eval scripts/fixtures/labels.json` after any change.",
+  "thresholds": {
+    "run": 0.80,
+    "skip": 0.20,
+    "fast_yes": 0.80,
+    "fast_ask": 0.50
+  },
+  "questions": {
+    "needs_ux": {
+      "type": "noul",
+      "instructions": "Read this PRD. Does delivering it require UX design decisions: designing new or changed interactions, layouts, flows, controls, or states that a person sees or uses?",
+      "criteria": {
+        "true": "Someone must design how a person experiences it: new or changed screens, pages, components, user flows, forms, navigation, human-facing CLI prompts or output layout, notifications, empty/error/loading states, or accessibility behaviour.",
+        "false": "No design decisions: purely internal work (refactors, backend logic, migrations, performance, infrastructure, tests), output consumed only by programs, or a wording change whose exact new text the PRD already gives."
+      }
+    },
+    "needs_architecture": {
+      "type": "noul",
+      "instructions": "Read this PRD. Does delivering it require architecture design: structural decisions that constrain how the system is built?",
+      "criteria": {
+        "true": "Introduces or changes components, modules or services, data models or persisted schema, external integrations, contracts or APIs between parts, concurrency, security or trust boundaries, or decisions that later work must follow.",
+        "false": "Fits entirely inside the existing structure and patterns: copy or style changes, a field on an existing form, a flag on an existing command, a bug fix inside one module."
+      }
+    },
+    "change_size": {
+      "type": "score",
+      "instructions": "Read this PRD. How large is the change it asks for?",
+      "criteria": [
+        "Trivial: one small, local change of a few lines with a single obvious implementation",
+        "Small: a contained change within one module, a few requirements",
+        "Medium: touches several modules or adds a new user flow",
+        "Large: cross-cutting, a new subsystem, or several new flows"
+      ]
+    }
+  }
+}
